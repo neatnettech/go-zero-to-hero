@@ -46,7 +46,7 @@ go test ./...
 | 12 | Channels | buffered/unbuffered, directional, select |
 | 13 | Concurrency Patterns | worker pools, fan-in/fan-out, context |
 
-### Level 4: Real-World Go (14-20)
+### Level 4: Real-World Go (14-22)
 | # | Topic | Key Concepts |
 |---|-------|-------------|
 | 14 | Packages & Modules | go mod, exports, internal packages |
@@ -56,3 +56,22 @@ go test ./...
 | 18 | Database | database/sql, CRUD, migrations |
 | 19 | CLI Tool | flags, args, cobra-style subcommands |
 | 20 | REST API | router, middleware, handlers, full CRUD API |
+| 21 | PostgreSQL | pgx, connection pooling, parameterized queries, transactions |
+| 22 | Kafka | producer, consumer, consumer groups, graceful shutdown |
+
+## Docker Services
+
+Exercises 21-22 require external services. Start them with:
+
+```bash
+docker compose up -d
+```
+
+This starts:
+- **PostgreSQL** on `localhost:5432` (user: `postgres`, password: `postgres`, db: `goexercises`)
+- **Kafka** on `localhost:9092` (KRaft mode, no Zookeeper)
+
+Stop them with:
+```bash
+docker compose down
+```
